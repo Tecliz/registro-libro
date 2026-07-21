@@ -1,0 +1,64 @@
+<h2>Registro de Libro</h2>
+
+<form #libroForm="ngForm" (ngSubmit)="registrarLibro()">
+
+  <!-- Campo: Título -->
+  <div>
+    <label for="titulo">Título del libro</label><br>
+    <input 
+      type="text" 
+      id="titulo" 
+      name="titulo" 
+      [(ngModel)]="libro.titulo" 
+      required 
+      #tituloRef="ngModel">
+    
+    <div *ngIf="tituloRef.invalid && tituloRef.touched" style="color: red;">
+      El título es obligatorio.
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Campo: Autor -->
+  <div>
+    <label for="autor">Autor</label><br>
+    <input 
+      type="text" 
+      id="autor" 
+      name="autor" 
+      [(ngModel)]="libro.autor" 
+      required 
+      #autorRef="ngModel">
+    
+    <div *ngIf="autorRef.invalid && autorRef.touched" style="color: red;">
+      El autor es obligatorio.
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Campo: Año de publicación -->
+  <div>
+    <label for="anio">Año de publicación</label><br>
+    <input 
+      type="number" 
+      id="anio" 
+      name="anio" 
+      [(ngModel)]="libro.anioPublicacion" 
+      required 
+      #anioRef="ngModel">
+    
+    <div *ngIf="anioRef.invalid && anioRef.touched" style="color: red;">
+      El año de publicación es obligatorio.
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Botón registrar -->
+  <button type="submit" [disabled]="libroForm.invalid">
+    Registrar
+  </button>
+
+</form>
